@@ -20,29 +20,59 @@ const common_1 = require("@nestjs/common");
 const joi_1 = __importDefault(require("joi"));
 const auth_service_1 = require("./auth.service");
 const joi_validation_pipe_1 = require("../common/validation/joi-validation.pipe");
-const cookieOptions = (secure) => ({ httpOnly: true, secure, sameSite: 'lax', path: '/api/auth' });
-const registrationSchema = joi_1.default.object({ companyName: joi_1.default.string().trim().min(2).max(120).required(), subdomain: joi_1.default.string().pattern(/^[a-z0-9](?:[a-z0-9-]{1,61}[a-z0-9])?$/).required(), name: joi_1.default.string().trim().min(2).max(120).required(), email: joi_1.default.string().email().required(), password: joi_1.default.string().min(12).max(128).required() });
-const loginSchema = joi_1.default.object({ email: joi_1.default.string().email().required(), password: joi_1.default.string().required() });
+const cookieOptions = (secure) => ({
+    httpOnly: true,
+    secure,
+    sameSite: "lax",
+    path: "/api/auth",
+});
+const registrationSchema = joi_1.default.object({
+    companyName: joi_1.default.string().trim().min(2).max(120).required(),
+    subdomain: joi_1.default.string()
+        .pattern(/^[a-z0-9](?:[a-z0-9-]{1,61}[a-z0-9])?$/)
+        .required(),
+    name: joi_1.default.string().trim().min(2).max(120).required(),
+    email: joi_1.default.string().email().required(),
+    password: joi_1.default.string().min(12).max(128).required(),
+});
+const loginSchema = joi_1.default.object({
+    email: joi_1.default.string().email().required(),
+    password: joi_1.default.string().required(),
+});
 let AuthController = class AuthController {
     auth;
     constructor(auth) {
         this.auth = auth;
     }
-    register(body) { return this.auth.registerCompany(body); }
-    async login(req, body, res) { const tokens = await this.auth.login(req.tenantId, body.email, body.password); res.setCookie('refreshToken', tokens.refreshToken, cookieOptions(process.env.NODE_ENV === 'production')); return { accessToken: tokens.accessToken }; }
-    async refresh(req, res) { const tokens = await this.auth.refresh(req.cookies?.refreshToken ?? '', req.tenantId); res.setCookie('refreshToken', tokens.refreshToken, cookieOptions(process.env.NODE_ENV === 'production')); return { accessToken: tokens.accessToken }; }
-    async logout(req, res) { await this.auth.logout(req.cookies?.refreshToken); res.clearCookie('refreshToken', cookieOptions(process.env.NODE_ENV === 'production')); return { success: true }; }
+    register(body) {
+        return this.auth.registerCompany(body);
+    }
+    async login(req, body, res) {
+        const tokens = await this.auth.login(req.tenantId, body.email, body.password);
+        res.setCookie("refreshToken", tokens.refreshToken, cookieOptions(process.env.NODE_ENV === "production"));
+        return { accessToken: tokens.accessToken };
+    }
+    async refresh(req, res) {
+        const tokens = await this.auth.refresh(req.cookies?.refreshToken ?? "", req.tenantId);
+        res.setCookie("refreshToken", tokens.refreshToken, cookieOptions(process.env.NODE_ENV === "production"));
+        return { accessToken: tokens.accessToken };
+    }
+    async logout(req, res) {
+        await this.auth.logout(req.cookies?.refreshToken);
+        res.clearCookie("refreshToken", cookieOptions(process.env.NODE_ENV === "production"));
+        return { success: true };
+    }
 };
 exports.AuthController = AuthController;
 __decorate([
-    (0, common_1.Post)('register-company'),
+    (0, common_1.Post)("register-company"),
     __param(0, (0, common_1.Body)(new joi_validation_pipe_1.JoiValidationPipe(registrationSchema))),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", void 0)
 ], AuthController.prototype, "register", null);
 __decorate([
-    (0, common_1.Post)('login'),
+    (0, common_1.Post)("login"),
     __param(0, (0, common_1.Req)()),
     __param(1, (0, common_1.Body)(new joi_validation_pipe_1.JoiValidationPipe(loginSchema))),
     __param(2, (0, common_1.Res)({ passthrough: true })),
@@ -51,7 +81,7 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], AuthController.prototype, "login", null);
 __decorate([
-    (0, common_1.Post)('refresh'),
+    (0, common_1.Post)("refresh"),
     __param(0, (0, common_1.Req)()),
     __param(1, (0, common_1.Res)({ passthrough: true })),
     __metadata("design:type", Function),
@@ -59,7 +89,7 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], AuthController.prototype, "refresh", null);
 __decorate([
-    (0, common_1.Post)('logout'),
+    (0, common_1.Post)("logout"),
     __param(0, (0, common_1.Req)()),
     __param(1, (0, common_1.Res)({ passthrough: true })),
     __metadata("design:type", Function),
@@ -67,6 +97,6 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], AuthController.prototype, "logout", null);
 exports.AuthController = AuthController = __decorate([
-    (0, common_1.Controller)('api/auth'),
+    (0, common_1.Controller)("api/auth"),
     __metadata("design:paramtypes", [auth_service_1.AuthService])
 ], AuthController);

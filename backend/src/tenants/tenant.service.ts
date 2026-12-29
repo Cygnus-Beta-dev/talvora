@@ -9,7 +9,7 @@ export class TenantService {
 
   async resolveFromHostname(hostname: string): Promise<string> {
     const host = hostname.split(':')[0].toLowerCase();
-    const root = (process.env.ROOT_DOMAIN ?? 'myhrms.localhost').toLowerCase();
+    const root = (process.env.ROOT_DOMAIN ?? 'talvora.localhost').toLowerCase();
     const suffix = `.${root}`;
     if (!host.endsWith(suffix)) throw new UnauthorizedException('A company subdomain is required');
     const slug = host.slice(0, -suffix.length);

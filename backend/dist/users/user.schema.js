@@ -31,7 +31,7 @@ __decorate([
     __metadata("design:type", String)
 ], User.prototype, "name", void 0);
 __decorate([
-    (0, mongoose_1.Prop)({ default: 'ACTIVE', enum: ['ACTIVE', 'SUSPENDED'] }),
+    (0, mongoose_1.Prop)({ default: "ACTIVE", enum: ["ACTIVE", "SUSPENDED"] }),
     __metadata("design:type", String)
 ], User.prototype, "status", void 0);
 exports.User = User = __decorate([

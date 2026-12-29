@@ -1,5 +1,5 @@
 {
-  "name": "myhrms",
+  "name": "talvora",
   "private": true,
   "workspaces": ["backend", "frontend"],
   "scripts": {

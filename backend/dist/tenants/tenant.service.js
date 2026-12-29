@@ -24,7 +24,7 @@ let TenantService = class TenantService {
     }
     async resolveFromHostname(hostname) {
         const host = hostname.split(':')[0].toLowerCase();
-        const root = (process.env.ROOT_DOMAIN ?? 'myhrms.localhost').toLowerCase();
+        const root = (process.env.ROOT_DOMAIN ?? 'talvora.localhost').toLowerCase();
         const suffix = `.${root}`;
         if (!host.endsWith(suffix))
             throw new common_1.UnauthorizedException('A company subdomain is required');

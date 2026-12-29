@@ -14,8 +14,11 @@ async function bootstrap() {
     const app = await core_1.NestFactory.create(app_module_1.AppModule, new platform_fastify_1.FastifyAdapter({ trustProxy: true }));
     await app.register(cookie_1.default);
     await app.register(helmet_1.default);
-    await app.register(rate_limit_1.default, { max: 100, timeWindow: '1 minute' });
-    app.enableCors({ origin: process.env.FRONTEND_ORIGIN ?? 'http://localhost:5173', credentials: true });
-    await app.listen(Number(process.env.PORT ?? 3000), '0.0.0.0');
+    await app.register(rate_limit_1.default, { max: 100, timeWindow: "1 minute" });
+    app.enableCors({
+        origin: process.env.FRONTEND_ORIGIN ?? "http://localhost:5173",
+        credentials: true,
+    });
+    await app.listen(Number(process.env.PORT ?? 3000), "0.0.0.0");
 }
 bootstrap();

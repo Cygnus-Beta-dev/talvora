@@ -1,4 +1,4 @@
-# MyHRMS Phase 1
+# Talvora Phase 1
 
 Multi-tenant HRMS foundation using React/Vite, NestJS/Fastify, Mongoose, MongoDB and Joi.
 
@@ -8,7 +8,7 @@ Multi-tenant HRMS foundation using React/Vite, NestJS/Fastify, Mongoose, MongoDB
 2. Run `npm install` from the repository root.
 3. Copy `backend/.env.example` to `backend/.env` and set `JWT_ACCESS_SECRET` and `MONGODB_URI`.
 4. Run `npm run dev:backend` and `npm run dev:frontend` in separate terminals.
-5. In development, use a company hostname such as `abc.myhrms.localhost` and set `ROOT_DOMAIN=myhrms.localhost`.
+5. In development, use a company hostname such as `abc.talvora.localhost` and set `ROOT_DOMAIN=talvora.localhost`.
 
 ## Phase 1 API
 

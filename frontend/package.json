@@ -1,8 +1,24 @@
 {
-  "name": "myhrms-frontend",
+  "name": "talvora-frontend",
   "version": "1.0.0",
   "private": true,
-  "scripts": { "dev": "vite", "build": "tsc -b && vite build" },
-  "dependencies": { "@reduxjs/toolkit": "^2.5.0", "formik": "^2.4.6", "joi": "^17.13.3", "react": "^19.0.0", "react-dom": "^19.0.0", "react-redux": "^9.2.0" },
-  "devDependencies": { "@types/react": "^19.0.0", "@types/react-dom": "^19.0.0", "@vitejs/plugin-react": "^4.3.4", "typescript": "^5.7.2", "vite": "^6.0.5" }
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build"
+  },
+  "dependencies": {
+    "@reduxjs/toolkit": "^2.5.0",
+    "formik": "^2.4.6",
+    "joi": "^17.13.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-redux": "^9.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  }
 }

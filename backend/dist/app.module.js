@@ -19,9 +19,19 @@ const employees_module_1 = require("./employees/employees.module");
 const tenants_module_1 = require("./tenants/tenants.module");
 const tenant_middleware_1 = require("./tenants/tenant.middleware");
 let AppModule = class AppModule {
-    configure(consumer) { consumer.apply(tenant_middleware_1.TenantMiddleware).forRoutes('*'); }
+    configure(consumer) {
+        consumer.apply(tenant_middleware_1.TenantMiddleware).forRoutes("*");
+    }
 };
 exports.AppModule = AppModule;
 exports.AppModule = AppModule = __decorate([
-    (0, common_1.Module)({ imports: [config_1.ConfigModule.forRoot({ isGlobal: true, load: [configuration_1.default] }), mongoose_1.MongooseModule.forRoot(process.env.MONGODB_URI ?? 'mongodb://127.0.0.1:27017/myhrms'), tenants_module_1.TenantsModule, auth_module_1.AuthModule, employees_module_1.EmployeesModule] })
+    (0, common_1.Module)({
+        imports: [
+            config_1.ConfigModule.forRoot({ isGlobal: true, load: [configuration_1.default] }),
+            mongoose_1.MongooseModule.forRoot(process.env.MONGODB_URI ?? "mongodb://127.0.0.1:27017/talvora"),
+            tenants_module_1.TenantsModule,
+            auth_module_1.AuthModule,
+            employees_module_1.EmployeesModule,
+        ],
+    })
 ], AppModule);

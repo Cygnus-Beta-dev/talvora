@@ -1,0 +1,10 @@
+export default () => ({
+  port: Number(process.env.PORT ?? 3000),
+  mongodbUri: process.env.MONGODB_URI ?? 'mongodb://127.0.0.1:27017/myhrms',
+  jwtAccessSecret: process.env.JWT_ACCESS_SECRET ?? 'development-only-change-me',
+  jwtAccessTtl: process.env.JWT_ACCESS_TTL ?? '15m',
+  cookieDomain: process.env.COOKIE_DOMAIN,
+  frontendOrigin: process.env.FRONTEND_ORIGIN ?? 'http://localhost:5173',
+  rootDomain: process.env.ROOT_DOMAIN ?? 'myhrms.localhost',
+  refreshTokenDays: Number(process.env.REFRESH_TOKEN_DAYS ?? 30),
+});

@@ -103,7 +103,7 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], EmployeesController.prototype, "remove", null);
 exports.EmployeesController = EmployeesController = __decorate([
-    (0, common_1.Controller)("employees"),
+    (0, common_1.Controller)("api/employees"),
     (0, common_1.UseGuards)(auth_guard_1.AuthGuard, permissions_guard_1.PermissionsGuard),
     __metadata("design:paramtypes", [employees_service_1.EmployeesService])
 ], EmployeesController);

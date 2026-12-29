@@ -24,7 +24,7 @@ const cookieOptions = (secure) => ({
     httpOnly: true,
     secure,
     sameSite: "lax",
-    path: "/v1/auth",
+    path: "/api/auth",
 });
 const registrationSchema = joi_1.default.object({
     companyName: joi_1.default.string().trim().min(2).max(120).required(),
@@ -97,6 +97,6 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], AuthController.prototype, "logout", null);
 exports.AuthController = AuthController = __decorate([
-    (0, common_1.Controller)("auth"),
+    (0, common_1.Controller)("api/auth"),
     __metadata("design:paramtypes", [auth_service_1.AuthService])
 ], AuthController);

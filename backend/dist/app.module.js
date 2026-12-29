@@ -14,10 +14,10 @@ const common_1 = require("@nestjs/common");
 const config_1 = require("@nestjs/config");
 const mongoose_1 = require("@nestjs/mongoose");
 const configuration_1 = __importDefault(require("./config/configuration"));
-const auth_module_1 = require("./auth/auth.module");
-const employees_module_1 = require("./employees/employees.module");
-const tenants_module_1 = require("./tenants/tenants.module");
-const tenant_middleware_1 = require("./tenants/tenant.middleware");
+const auth_module_1 = require("./modules/auth/auth.module");
+const employees_module_1 = require("./modules/employees/employees.module");
+const tenants_module_1 = require("./modules/tenants/tenants.module");
+const tenant_middleware_1 = require("./modules/tenants/tenant.middleware");
 let AppModule = class AppModule {
     configure(consumer) {
         consumer.apply(tenant_middleware_1.TenantMiddleware).forRoutes("*");

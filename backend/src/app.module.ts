@@ -2,10 +2,10 @@ import { MiddlewareConsumer, Module, NestModule } from "@nestjs/common";
 import { ConfigModule } from "@nestjs/config";
 import { MongooseModule } from "@nestjs/mongoose";
 import configuration from "./config/configuration";
-import { AuthModule } from "./auth/auth.module";
-import { EmployeesModule } from "./employees/employees.module";
-import { TenantsModule } from "./tenants/tenants.module";
-import { TenantMiddleware } from "./tenants/tenant.middleware";
+import { AuthModule } from "./modules/auth/auth.module";
+import { EmployeesModule } from "./modules/employees/employees.module";
+import { TenantsModule } from "./modules/tenants/tenants.module";
+import { TenantMiddleware } from "./modules/tenants/tenant.middleware";
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true, load: [configuration] }),

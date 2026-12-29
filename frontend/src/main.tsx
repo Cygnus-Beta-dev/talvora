@@ -1,34 +1,17 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
-import { Provider, useSelector } from "react-redux";
-import { api, RootState, store } from "./store";
+import { Provider } from "react-redux";
+import { BrowserRouter } from "react-router-dom";
+import { store } from "./store";
+import { AppRoutes } from "./routes/AppRoutes";
 import "./styles.css";
-function Dashboard() {
-  const { data, isLoading } = api.useEmployeesQuery();
-  const token = useSelector((s: RootState) => s.session.accessToken);
-  return (
-    <main>
-      <h1>Talvora</h1>
-      <p>{token ? "Authenticated company workspace" : "Company workspace"}</p>
-      <h2>Employees</h2>
-      {isLoading ? (
-        <p>Loading…</p>
-      ) : (
-        <ul>
-          {data?.map((e) => (
-            <li key={e._id}>
-              {e.firstName} {e.lastName} — {e.email}
-            </li>
-          ))}
-        </ul>
-      )}
-    </main>
-  );
-}
+
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <Provider store={store}>
-      <Dashboard />
+      <BrowserRouter>
+        <AppRoutes />
+      </BrowserRouter>
     </Provider>
   </React.StrictMode>,
 );

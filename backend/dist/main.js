@@ -16,6 +16,7 @@ async function bootstrap() {
     await app.register(cookie_1.default);
     await app.register(helmet_1.default);
     await app.register(rate_limit_1.default, { max: 100, timeWindow: "1 minute" });
+    app.setGlobalPrefix("api");
     app.enableCors({
         origin: process.env.FRONTEND_ORIGIN ?? "http://localhost:5173",
         credentials: true,

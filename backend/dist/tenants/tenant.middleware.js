@@ -19,7 +19,8 @@ let TenantMiddleware = class TenantMiddleware {
     }
     async use(req, _res, next) {
         const request = req;
-        if (/^\/v\d+\/auth\/register-company(?:\?|$)/.test(req.url))
+        if (req.url.startsWith("/api/auth/register-company") ||
+            req.url.startsWith("/api/platform"))
             return next();
         request.tenantId = await this.tenants.resolveFromHostname(req.hostname);
         if (!request.tenantId)

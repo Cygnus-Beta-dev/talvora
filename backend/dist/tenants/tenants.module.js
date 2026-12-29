@@ -15,5 +15,11 @@ let TenantsModule = class TenantsModule {
 };
 exports.TenantsModule = TenantsModule;
 exports.TenantsModule = TenantsModule = __decorate([
-    (0, common_1.Module)({ imports: [mongoose_1.MongooseModule.forFeature([{ name: company_schema_1.Company.name, schema: company_schema_1.CompanySchema }])], providers: [tenant_service_1.TenantService], exports: [tenant_service_1.TenantService] })
+    (0, common_1.Module)({
+        imports: [
+            mongoose_1.MongooseModule.forFeature([{ name: company_schema_1.Company.name, schema: company_schema_1.CompanySchema }]),
+        ],
+        providers: [tenant_service_1.TenantService],
+        exports: [tenant_service_1.TenantService],
+    })
 ], TenantsModule);

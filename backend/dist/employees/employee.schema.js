@@ -14,6 +14,8 @@ const mongoose_1 = require("@nestjs/mongoose");
 const mongoose_2 = require("mongoose");
 let Employee = class Employee {
     tenantId;
+    userId;
+    managerId;
     firstName;
     lastName;
     email;
@@ -21,9 +23,22 @@ let Employee = class Employee {
 };
 exports.Employee = Employee;
 __decorate([
-    (0, mongoose_1.Prop)({ required: true, type: mongoose_2.Types.ObjectId, immutable: true, ref: 'Company' }),
+    (0, mongoose_1.Prop)({
+        required: true,
+        type: mongoose_2.Types.ObjectId,
+        immutable: true,
+        ref: "Company",
+    }),
     __metadata("design:type", mongoose_2.Types.ObjectId)
 ], Employee.prototype, "tenantId", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({ type: mongoose_2.Types.ObjectId, ref: "User", immutable: true }),
+    __metadata("design:type", mongoose_2.Types.ObjectId)
+], Employee.prototype, "userId", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({ type: mongoose_2.Types.ObjectId, ref: "User" }),
+    __metadata("design:type", mongoose_2.Types.ObjectId)
+], Employee.prototype, "managerId", void 0);
 __decorate([
     (0, mongoose_1.Prop)({ required: true, trim: true }),
     __metadata("design:type", String)
@@ -37,7 +52,7 @@ __decorate([
     __metadata("design:type", String)
 ], Employee.prototype, "email", void 0);
 __decorate([
-    (0, mongoose_1.Prop)({ required: true, enum: ['ACTIVE', 'TERMINATED'], default: 'ACTIVE' }),
+    (0, mongoose_1.Prop)({ required: true, enum: ["ACTIVE", "TERMINATED"], default: "ACTIVE" }),
     __metadata("design:type", String)
 ], Employee.prototype, "status", void 0);
 exports.Employee = Employee = __decorate([

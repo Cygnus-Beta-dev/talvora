@@ -12,13 +12,13 @@ Multi-tenant HRMS foundation using React/Vite, NestJS/Fastify, Mongoose, MongoDB
 
 ## Phase 1 API
 
-- `POST /api/auth/register-company` — `{ companyName, subdomain, name, email, password }`.
-- `POST /api/auth/login` — company subdomain plus `{ email, password }`; returns an access token and sets an HTTP-only refresh cookie.
-- `POST /api/auth/refresh` — rotates the refresh cookie and returns a new access token.
-- `POST /api/auth/logout` — revokes the current refresh session.
-- `GET /api/employees` — list employees in the resolved tenant.
-- `POST /api/employees` — company admin/HR create an employee.
-- `GET /api/employees/:id`, `PATCH /api/employees/:id`, `DELETE /api/employees/:id` — tenant-scoped CRUD.
+- `POST /v1/auth/register-company` — `{ companyName, subdomain, name, email, password }`.
+- `POST /v1/auth/login` — company subdomain plus `{ email, password }`; returns an access token and sets an HTTP-only refresh cookie.
+- `POST /v1/auth/refresh` — rotates the refresh cookie and returns a new access token.
+- `POST /v1/auth/logout` — revokes the current refresh session.
+- `GET /v1/employees` — list employees in the resolved tenant.
+- `POST /v1/employees` — company admin/HR create an employee.
+- `GET /v1/employees/:id`, `PATCH /v1/employees/:id`, `DELETE /v1/employees/:id` — tenant-scoped CRUD.
 
 ## Security design
 

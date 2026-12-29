@@ -16,9 +16,22 @@ const employees_service_1 = require("./employees.service");
 const auth_module_1 = require("../auth/auth.module");
 const auth_guard_1 = require("../auth/auth.guard");
 const roles_guard_1 = require("../common/guards/roles.guard");
+const permissions_guard_1 = require("../common/guards/permissions.guard");
 let EmployeesModule = class EmployeesModule {
 };
 exports.EmployeesModule = EmployeesModule;
 exports.EmployeesModule = EmployeesModule = __decorate([
-    (0, common_1.Module)({ imports: [mongoose_1.MongooseModule.forFeature([{ name: employee_schema_1.Employee.name, schema: employee_schema_1.EmployeeSchema }]), auth_module_1.AuthModule, jwt_1.JwtModule.register({ secret: process.env.JWT_ACCESS_SECRET ?? 'development-only-change-me' })], controllers: [employees_controller_1.EmployeesController], providers: [employees_service_1.EmployeesService, auth_guard_1.AuthGuard, roles_guard_1.RolesGuard] })
+    (0, common_1.Module)({
+        imports: [
+            mongoose_1.MongooseModule.forFeature([
+                { name: employee_schema_1.Employee.name, schema: employee_schema_1.EmployeeSchema },
+            ]),
+            auth_module_1.AuthModule,
+            jwt_1.JwtModule.register({
+                secret: process.env.JWT_ACCESS_SECRET ?? "development-only-change-me",
+            }),
+        ],
+        controllers: [employees_controller_1.EmployeesController],
+        providers: [employees_service_1.EmployeesService, auth_guard_1.AuthGuard, roles_guard_1.RolesGuard, permissions_guard_1.PermissionsGuard],
+    })
 ], EmployeesModule);

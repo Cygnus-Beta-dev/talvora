@@ -23,11 +23,11 @@ let RefreshSession = class RefreshSession {
 };
 exports.RefreshSession = RefreshSession;
 __decorate([
-    (0, mongoose_1.Prop)({ required: true, type: mongoose_2.Types.ObjectId, ref: 'User' }),
+    (0, mongoose_1.Prop)({ required: true, type: mongoose_2.Types.ObjectId, ref: "User" }),
     __metadata("design:type", mongoose_2.Types.ObjectId)
 ], RefreshSession.prototype, "userId", void 0);
 __decorate([
-    (0, mongoose_1.Prop)({ required: true, type: mongoose_2.Types.ObjectId, ref: 'Company' }),
+    (0, mongoose_1.Prop)({ required: true, type: mongoose_2.Types.ObjectId, ref: "Company" }),
     __metadata("design:type", mongoose_2.Types.ObjectId)
 ], RefreshSession.prototype, "tenantId", void 0);
 __decorate([

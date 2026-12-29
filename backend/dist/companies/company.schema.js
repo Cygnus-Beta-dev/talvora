@@ -22,11 +22,16 @@ __decorate([
     __metadata("design:type", String)
 ], Company.prototype, "name", void 0);
 __decorate([
-    (0, mongoose_1.Prop)({ required: true, unique: true, lowercase: true, match: /^[a-z0-9](?:[a-z0-9-]{1,61}[a-z0-9])?$/ }),
+    (0, mongoose_1.Prop)({
+        required: true,
+        unique: true,
+        lowercase: true,
+        match: /^[a-z0-9](?:[a-z0-9-]{1,61}[a-z0-9])?$/,
+    }),
     __metadata("design:type", String)
 ], Company.prototype, "subdomain", void 0);
 __decorate([
-    (0, mongoose_1.Prop)({ required: true, enum: ['ACTIVE', 'SUSPENDED', 'PENDING'] }),
+    (0, mongoose_1.Prop)({ required: true, enum: ["ACTIVE", "SUSPENDED", "PENDING"] }),
     __metadata("design:type", String)
 ], Company.prototype, "status", void 0);
 exports.Company = Company = __decorate([

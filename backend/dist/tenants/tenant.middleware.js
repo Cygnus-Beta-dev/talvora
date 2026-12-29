@@ -19,11 +19,11 @@ let TenantMiddleware = class TenantMiddleware {
     }
     async use(req, _res, next) {
         const request = req;
-        if (req.url.startsWith('/api/auth/register-company') || req.url.startsWith('/api/platform'))
+        if (/^\/v\d+\/auth\/register-company(?:\?|$)/.test(req.url))
             return next();
         request.tenantId = await this.tenants.resolveFromHostname(req.hostname);
         if (!request.tenantId)
-            throw new common_1.UnauthorizedException('Missing tenant context');
+            throw new common_1.UnauthorizedException("Missing tenant context");
         next();
     }
 };

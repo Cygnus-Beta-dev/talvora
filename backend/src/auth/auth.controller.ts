@@ -8,7 +8,7 @@ const cookieOptions = (secure: boolean) => ({
   httpOnly: true,
   secure,
   sameSite: "lax" as const,
-  path: "/api/auth",
+  path: "/v1/auth",
 });
 const registrationSchema = Joi.object({
   companyName: Joi.string().trim().min(2).max(120).required(),
@@ -23,7 +23,7 @@ const loginSchema = Joi.object({
   email: Joi.string().email().required(),
   password: Joi.string().required(),
 });
-@Controller("api/auth")
+@Controller("auth")
 export class AuthController {
   constructor(private readonly auth: AuthService) {}
   @Post("register-company") register(

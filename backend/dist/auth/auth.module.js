@@ -21,5 +21,21 @@ let AuthModule = class AuthModule {
 };
 exports.AuthModule = AuthModule;
 exports.AuthModule = AuthModule = __decorate([
-    (0, common_1.Module)({ imports: [jwt_1.JwtModule.register({ secret: process.env.JWT_ACCESS_SECRET ?? 'development-only-change-me', signOptions: { expiresIn: (process.env.JWT_ACCESS_TTL ?? '15m') } }), mongoose_1.MongooseModule.forFeature([{ name: company_schema_1.Company.name, schema: company_schema_1.CompanySchema }, { name: user_schema_1.User.name, schema: user_schema_1.UserSchema }, { name: membership_schema_1.Membership.name, schema: membership_schema_1.MembershipSchema }, { name: refresh_session_schema_1.RefreshSession.name, schema: refresh_session_schema_1.RefreshSessionSchema }])], controllers: [auth_controller_1.AuthController], providers: [auth_service_1.AuthService, auth_guard_1.AuthGuard], exports: [auth_guard_1.AuthGuard] })
+    (0, common_1.Module)({
+        imports: [
+            jwt_1.JwtModule.register({
+                secret: process.env.JWT_ACCESS_SECRET ?? "development-only-change-me",
+                signOptions: { expiresIn: (process.env.JWT_ACCESS_TTL ?? "15m") },
+            }),
+            mongoose_1.MongooseModule.forFeature([
+                { name: company_schema_1.Company.name, schema: company_schema_1.CompanySchema },
+                { name: user_schema_1.User.name, schema: user_schema_1.UserSchema },
+                { name: membership_schema_1.Membership.name, schema: membership_schema_1.MembershipSchema },
+                { name: refresh_session_schema_1.RefreshSession.name, schema: refresh_session_schema_1.RefreshSessionSchema },
+            ]),
+        ],
+        controllers: [auth_controller_1.AuthController],
+        providers: [auth_service_1.AuthService, auth_guard_1.AuthGuard],
+        exports: [auth_guard_1.AuthGuard],
+    })
 ], AuthModule);

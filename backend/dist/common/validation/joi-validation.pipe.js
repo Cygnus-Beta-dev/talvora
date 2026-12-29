@@ -17,9 +17,16 @@ let JoiValidationPipe = class JoiValidationPipe {
         this.schema = schema;
     }
     transform(value) {
-        const result = this.schema.validate(value, { abortEarly: false, allowUnknown: false, stripUnknown: false });
+        const result = this.schema.validate(value, {
+            abortEarly: false,
+            allowUnknown: false,
+            stripUnknown: false,
+        });
         if (result.error) {
-            throw new common_1.BadRequestException({ message: 'Validation failed', details: result.error.details.map((d) => d.message) });
+            throw new common_1.BadRequestException({
+                message: "Validation failed",
+                details: result.error.details.map((d) => d.message),
+            });
         }
         return result.value;
     }

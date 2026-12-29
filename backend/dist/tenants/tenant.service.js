@@ -23,22 +23,25 @@ let TenantService = class TenantService {
         this.companies = companies;
     }
     async resolveFromHostname(hostname) {
-        const host = hostname.split(':')[0].toLowerCase();
-        const root = (process.env.ROOT_DOMAIN ?? 'talvora.localhost').toLowerCase();
+        const host = hostname.split(":")[0].toLowerCase();
+        const root = (process.env.ROOT_DOMAIN ?? "talvora.localhost").toLowerCase();
         const suffix = `.${root}`;
         if (!host.endsWith(suffix))
-            throw new common_1.UnauthorizedException('A company subdomain is required');
+            throw new common_1.UnauthorizedException("A company subdomain is required");
         const slug = host.slice(0, -suffix.length);
-        if (!slug || slug.includes('.'))
-            throw new common_1.UnauthorizedException('Invalid company subdomain');
-        const company = await this.companies.findOne({ subdomain: slug, status: 'ACTIVE' }).select('_id').lean();
+        if (!slug || slug.includes("."))
+            throw new common_1.UnauthorizedException("Invalid company subdomain");
+        const company = await this.companies
+            .findOne({ subdomain: slug, status: "ACTIVE" })
+            .select("_id")
+            .lean();
         if (!company)
-            throw new common_1.UnauthorizedException('Company not found');
+            throw new common_1.UnauthorizedException("Company not found");
         return String(company._id);
     }
     assertObjectId(value) {
         if (!mongoose_2.Types.ObjectId.isValid(value))
-            throw new common_1.UnauthorizedException('Invalid tenant context');
+            throw new common_1.UnauthorizedException("Invalid tenant context");
         return value;
     }
 };

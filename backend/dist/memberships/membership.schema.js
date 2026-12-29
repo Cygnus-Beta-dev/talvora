@@ -20,19 +20,22 @@ let Membership = class Membership {
 };
 exports.Membership = Membership;
 __decorate([
-    (0, mongoose_1.Prop)({ required: true, type: mongoose_2.Types.ObjectId, ref: 'User' }),
+    (0, mongoose_1.Prop)({ required: true, type: mongoose_2.Types.ObjectId, ref: "User" }),
     __metadata("design:type", mongoose_2.Types.ObjectId)
 ], Membership.prototype, "userId", void 0);
 __decorate([
-    (0, mongoose_1.Prop)({ required: true, type: mongoose_2.Types.ObjectId, ref: 'Company' }),
+    (0, mongoose_1.Prop)({ required: true, type: mongoose_2.Types.ObjectId, ref: "Company" }),
     __metadata("design:type", mongoose_2.Types.ObjectId)
 ], Membership.prototype, "tenantId", void 0);
 __decorate([
-    (0, mongoose_1.Prop)({ required: true, enum: ['COMPANY_ADMIN', 'HR', 'MANAGER', 'EMPLOYEE'] }),
+    (0, mongoose_1.Prop)({
+        required: true,
+        enum: ["COMPANY_ADMIN", "HR", "MANAGER", "EMPLOYEE"],
+    }),
     __metadata("design:type", String)
 ], Membership.prototype, "role", void 0);
 __decorate([
-    (0, mongoose_1.Prop)({ default: 'ACTIVE', enum: ['ACTIVE', 'SUSPENDED'] }),
+    (0, mongoose_1.Prop)({ default: "ACTIVE", enum: ["ACTIVE", "SUSPENDED"] }),
     __metadata("design:type", String)
 ], Membership.prototype, "status", void 0);
 exports.Membership = Membership = __decorate([

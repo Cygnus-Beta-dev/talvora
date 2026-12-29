@@ -12,7 +12,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.RolesGuard = exports.ROLES_KEY = void 0;
 const common_1 = require("@nestjs/common");
 const core_1 = require("@nestjs/core");
-exports.ROLES_KEY = 'roles';
+exports.ROLES_KEY = "roles";
 let RolesGuard = class RolesGuard {
     reflector;
     constructor(reflector) {
@@ -24,7 +24,7 @@ let RolesGuard = class RolesGuard {
             return true;
         const request = context.switchToHttp().getRequest();
         if (!request.user || !roles.includes(request.user.role))
-            throw new common_1.ForbiddenException('Insufficient permissions');
+            throw new common_1.ForbiddenException("Insufficient permissions");
         return true;
     }
 };
